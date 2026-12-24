@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agenda</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+    <meta name="theme-color" content="#1e293b" />
+
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Agenda" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>Agenda</h1>
+    </header>
+    <button id="botao-config" aria-label="Configurações">
+      <svg
+        viewBox="0 0 24 24"
+        width="26"
+        height="26"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="3"></circle>
+        <path
+          d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+        ></path>
+      </svg>
+    </button>
+
+    <div id="painel-config" hidden>
+      <h3>Configurações</h3>
+      <div class="linha-config">
+        <span id="rotulo-claro" class="rotulo-tema">☀️ Claro</span>
+        <label class="interruptor">
+          <input type="checkbox" id="modo-escuro" />
+          <span class="trilho"></span>
+        </label>
+        <span id="rotulo-escuro" class="rotulo-tema">🌙 Escuro</span>
+      </div>
+    </div>
+    <main>
+      <section id="calendario">
+        <div class="topo-mes">
+          <button id="mes-anterior" aria-label="Mês anterior">◀</button>
+          <h2 id="titulo-mes"></h2>
+          <button id="mes-proximo" aria-label="Próximo mês">▶</button>
+        </div>
+        <div id="grade-calendario"></div>
+        <button id="abrir-progresso">📊 Ver progresso</button>
+      
+        </div>
+      </section>
+
+      <section id="cadastro" hidden>
+        <h2 id="titulo-dia">Nova atividade</h2>
+        <select id="nova-categoria">
+          <option value="handebol">Handebol</option>
+          <option value="academia">Academia</option>
+          <option value="escola">Escola</option>
+          <option value="trabalho">Trabalho</option>
+        </select>
+        <input
+          type="text"
+          id="novo-titulo"
+          placeholder="Ex.: Prova de matemática"
+        />
+        <button id="adicionar">Adicionar</button>
+         <button id="botao-extra">⭐ Registrar extra</button>
+        
+          
+          
+        </label>
+        <ul id="lista-dia"></ul>
+      </section>
+
+      <section id="detalhe" hidden>
+        <button id="voltar">← Voltar</button>
+        <span id="detalhe-categoria" class="etiqueta"></span>
+        <input type="text" id="detalhe-titulo" />
+        <p id="detalhe-data"></p>
+        <div class="campos-detalhe">
+          <label for="detalhe-status">Situação</label>
+          <select id="detalhe-status">
+            <option value="planejada">Planejada</option>
+            <option value="feita">Feita ✅</option>
+            <option value="pulada">Não fui ✖</option>
+          </select>
+
+          <label for="detalhe-mover">Mover para o dia</label>
+          <input type="date" id="detalhe-mover" />
+        </div>
+        <textarea
+          id="detalhe-notas"
+          placeholder="Escreva aqui o treino, o que estudar, o que fazer no dia..."
+        ></textarea>
+        <div class="acoes">
+          <button id="salvar-notas">Salvar alterações</button>
+          <span id="aviso" class="aviso">✅ Salvo!</span>
+          <button id="apagar-atividade">🗑 Apagar</button>
+        </div>
+      </section>
+    </main>
+    <dialog id="visao-dia">
+      <div class="visao-topo">
+        <h2 id="visao-titulo"></h2>
+        <button id="fechar-visao">✕</button>
+      </div>
+      <div id="visao-lista"></div>
+    </dialog>
+    <dialog id="janela-apagar">
+      <div class="icone-aviso">🗑</div>
+      <h3>Apagar atividade?</h3>
+      <p id="confirmar-texto"></p>
+      <div class="botoes-confirmar">
+        <button id="cancelar-apagar">Cancelar</button>
+        <button id="confirmar-apagar">Apagar</button>
+      </div>
+    </dialog>
+    <dialog id="janela-extra">
+  <div class="visao-topo">
+    <h2>Treino extra</h2>
+    <button id="fechar-extra">✕</button>
+  </div>
+  <p id="extra-data"></p>
+  <input type="text" id="extra-titulo" placeholder="O que foi? (opcional)" />
+  <div class="opcoes-extra">
+    <button class="escolha-extra handebol" data-categoria="handebol">Handebol</button>
+    <button class="escolha-extra academia" data-categoria="academia">Academia</button>
+    <button class="escolha-extra escola" data-categoria="escola">Escola</button>
+    <button class="escolha-extra trabalho" data-categoria="trabalho">Trabalho</button>
+  </div>
+</dialog>
+
+<dialog id="janela-progresso">
+  <div class="visao-topo">
+    <h2>Progresso</h2>
+    <button id="fechar-progresso">✕</button>
+  </div>
+
+  <div class="periodo">
+    <button id="periodo-mes" class="ativo">Este mês</button>
+    <button id="periodo-tudo">Tudo</button>
+  </div>
+
+  <div class="progresso-geral">
+    <p id="geral-texto"></p>
+    <div class="barra barra-grande">
+      <div id="geral-barra" class="preenchimento"></div>
+    </div>
+  </div>
+
+  <div id="progresso-categorias"></div>
+</dialog>
+
+    <script src="script.js"></script>
+    <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js")
+        .then(() => console.log("PWA ativado!"))
+        .catch((error) => console.error("Erro no PWA:", error));
+    });
+  }
+</script>
+  </body>
+</html>

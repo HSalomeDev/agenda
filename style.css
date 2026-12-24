@@ -1,0 +1,992 @@
+/* Base da página */
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    margin: 0;
+}
+
+header {
+    background-color: rgb(78, 99, 138);
+    padding: 24px 20px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+header h1 {
+    color: white;
+    margin: 0;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Cartões das três telas */
+#calendario,
+#cadastro,
+#detalhe {
+    background-color: white;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+}
+
+/* Campos e botões */
+input,
+select,
+button,
+textarea {
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background-color: rgb(78, 99, 138);
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid rgb(78, 99, 138);
+}
+
+/* Calendário */
+#titulo-mes {
+    text-align: center;
+    color: rgb(78, 99, 138);
+    margin-top: 0;
+}
+
+#grade-calendario {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+.cabecalho-dia {
+    text-align: center;
+    font-weight: 700;
+    color: rgb(78, 99, 138);
+}
+
+.dia-calendario {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 60px;
+    padding: 8px 0;
+    background-color: #f5f7fa;
+    color: #333;
+    border-radius: 10px;
+    transition: transform 0.15s, background-color 0.15s;
+}
+
+.dia-calendario:hover {
+    background-color: #e8eefc;
+    transform: translateY(-2px);
+}
+
+.dia-calendario.hoje {
+    border: 2px solid rgb(78, 99, 138);
+}
+
+.dia-calendario.selecionado {
+    background-color: rgb(78, 99, 138);
+    color: white;
+}
+
+.dia-calendario.selecionado .bolinha {
+    border: 1px solid white;
+}
+
+/* Bolinhas nos dias */
+.marcas {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+}
+
+.bolinha {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+/* Painel do dia (cadastro) */
+#cadastro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#cadastro[hidden] {
+    display: none;
+}
+
+#cadastro h2 {
+    width: 100%;
+    margin: 0;
+    color: rgb(78, 99, 138);
+}
+
+#lista-dia {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+/* Item da lista do dia */
+#lista-dia li {
+  display: flex;
+  align-items: center;
+}
+
+/* Caixinha de feito, redonda e com animação */
+#lista-dia li input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0 12px 0 0;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.15);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+#lista-dia li input[type="checkbox"]:hover {
+  transform: scale(1.1);
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+#lista-dia li input[type="checkbox"]:checked {
+  background-color: white;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e9e5b' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 12 10 18 20 6'/%3E%3C/svg%3E");
+  animation: pop 0.25s;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.8); }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+#lista-dia li:hover {
+    transform: translateX(4px);
+}
+
+/* Cores das categorias */
+.handebol {
+    background-color: #2a6fdb;
+}
+
+.academia {
+    background-color: #2e9e5b;
+}
+
+.escola {
+    background-color: #d08a00;
+}
+
+.trabalho {
+    background-color: #d9534f;
+}
+
+/* Tela de detalhes (notas) */
+
+
+
+
+#voltar {
+    background-color: transparent;
+    color: rgb(78, 99, 138);
+    border: 1px solid rgb(78, 99, 138);
+    margin-bottom: 12px;
+}
+
+#detalhe textarea {
+    display: block;
+    width: 100%;
+    min-height: 200px;
+    margin: 12px 0;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+/* Tela de notas mais bonita */
+#detalhe:not([hidden]) {
+    animation: entrar 0.3s ease;
+}
+
+@keyframes entrar {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+#detalhe-data {
+    margin: 0 0 12px;
+    color: #777;
+}
+
+.etiqueta {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+#detalhe textarea {
+    background-color: #fafbfc;
+    border: 1px solid #dde3ee;
+    line-height: 1.5;
+}
+
+.acoes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Animação de salvar */
+#salvar-notas {
+    transition: background-color 0.3s;
+}
+
+#salvar-notas.salvo {
+    background-color: #2e9e5b;
+    animation: pulo 0.4s;
+}
+
+@keyframes pulo {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.aviso {
+    color: #2e9e5b;
+    font-weight: 700;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.aviso.mostrar {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Seta nas atividades, mostrando que dá pra clicar */
+#lista-dia li::after {
+    content: "›";
+    float: right;
+    font-weight: 700;
+}
+
+/* Janela do dia */
+#visao-dia {
+    border: none;
+    border-radius: 16px;
+    padding: 20px;
+    width: min(500px, 90%);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    font-family: inherit;
+}
+
+#visao-dia::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.visao-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+#visao-titulo {
+    margin: 0;
+    color: rgb(78, 99, 138);
+}
+
+#fechar-visao {
+    background-color: transparent;
+    color: #777;
+    font-size: 1.2rem;
+    padding: 4px 10px;
+}
+
+.cartao-atividade {
+    margin-bottom: 10px;
+}
+
+.cartao-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 10px 12px;
+    color: white;
+    text-align: left;
+}
+
+.seta {
+    transition: transform 0.2s;
+}
+
+.seta.aberta {
+    transform: rotate(90deg);
+}
+
+.cartao-notas {
+    margin-top: 4px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background-color: #f5f7fa;
+    white-space: pre-wrap;
+}
+
+.dia-calendario {
+    touch-action: manipulation;
+}
+
+/* Engrenagem */
+#botao-config {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 20;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: transparent;
+    color: white;
+    transition: background-color 0.2s;
+}
+
+#botao-config:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+#botao-config svg {
+    transition: transform 0.5s;
+}
+
+#botao-config:hover svg {
+    transform: rotate(60deg);
+}
+
+#botao-config.aberto svg {
+    transform: rotate(120deg);
+}
+
+/* Painel de configurações */
+#painel-config {
+    position: absolute;
+    top: 72px;
+    right: 20px;
+    z-index: 30;
+    width: 270px;
+    padding: 16px;
+    border-radius: 16px;
+    background-color: white;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+#painel-config:not([hidden]) {
+    animation: entrar 0.25s ease;
+}
+
+#painel-config h3 {
+    margin: 0 0 14px;
+    color: rgb(78, 99, 138);
+}
+
+.linha-config {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.rotulo-tema {
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: opacity 0.3s;
+}
+
+/* O interruptor */
+.interruptor {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.interruptor input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.trilho {
+    position: absolute;
+    inset: 0;
+    border-radius: 32px;
+    background-color: #cfd8ea;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.trilho::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s;
+}
+
+.interruptor input:checked+.trilho {
+    background-color: #2b3a67;
+}
+
+.interruptor input:checked+.trilho::before {
+    transform: translateX(28px);
+}
+
+.interruptor input:focus-visible+.trilho {
+    outline: 2px solid rgb(78, 99, 138);
+    outline-offset: 2px;
+}
+
+/* Destaca o lado que está ligado */
+body:not(.escuro) #rotulo-escuro,
+body.escuro #rotulo-claro {
+    opacity: 0.4;
+}
+
+/* Modo escuro */
+body.escuro {
+    background-color: #121212;
+    color: #eeeeee;
+}
+
+body.escuro header {
+    background-color: #1f2a44;
+}
+
+body.escuro #calendario,
+body.escuro #cadastro,
+body.escuro #detalhe,
+body.escuro #visao-dia,
+body.escuro #painel-config {
+    background-color: #1e1e1e;
+    color: #eeeeee;
+}
+
+body.escuro #titulo-mes,
+body.escuro #cadastro h2,
+body.escuro #detalhe-titulo,
+body.escuro #visao-titulo,
+body.escuro #painel-config h3,
+body.escuro .cabecalho-dia {
+    color: #8ab4ff;
+}
+
+body.escuro .dia-calendario {
+    background-color: #2a2a2a;
+    color: #eeeeee;
+}
+
+body.escuro .dia-calendario:hover {
+    background-color: #343b50;
+}
+
+body.escuro .dia-calendario.hoje {
+    border-color: #8ab4ff;
+}
+
+body.escuro .dia-calendario.selecionado {
+    background-color: rgb(78, 99, 138);
+    color: white;
+}
+
+body.escuro input,
+body.escuro select,
+body.escuro textarea,
+body.escuro #detalhe textarea {
+    background-color: #2a2a2a;
+    color: #eeeeee;
+    border-color: #444444;
+}
+
+body.escuro #detalhe-data {
+    color: #aaaaaa;
+}
+
+body.escuro #voltar {
+    color: #8ab4ff;
+    border-color: #8ab4ff;
+}
+
+body.escuro .cartao-notas {
+    background-color: #2a2a2a;
+}
+
+body.escuro .trilho {
+    background-color: #2b3a67;
+}
+
+.topo-mes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.topo-mes h2 {
+    margin: 0;
+}
+
+#mes-anterior,
+#mes-proximo {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+}
+#detalhe-titulo {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 8px 0 4px;
+  padding: 4px 8px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: rgb(78, 99, 138);
+  background-color: transparent;
+  border: 1px solid transparent;
+}
+
+#detalhe-titulo:hover,
+#detalhe-titulo:focus {
+  border-color: #cccccc;
+}
+
+#apagar-atividade {
+  margin-left: auto;
+  background-color: transparent;
+  color: #d9534f;
+  border: 1px solid #d9534f;
+}
+
+#apagar-atividade:hover {
+  background-color: #d9534f;
+  color: white;
+}
+/* Janela de confirmar apagar */
+#janela-apagar {
+  border: none;
+  border-radius: 20px;
+  padding: 28px 24px 22px;
+  width: min(360px, 90%);
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  font-family: inherit;
+}
+
+#janela-apagar::backdrop {
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+#janela-apagar[open] {
+  animation: aparecer 0.25s ease;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.icone-aviso {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background-color: #fdeaea;
+  font-size: 1.8rem;
+}
+
+#janela-apagar h3 {
+  margin: 0 0 8px;
+  color: rgb(78, 99, 138);
+}
+
+#confirmar-texto {
+  margin: 0 0 20px;
+  color: #666;
+}
+
+.botoes-confirmar {
+  display: flex;
+  gap: 10px;
+}
+
+.botoes-confirmar button {
+  flex: 1;
+  padding: 10px;
+}
+
+#cancelar-apagar {
+  background-color: #e8ecf4;
+  color: #444;
+}
+
+#confirmar-apagar {
+  background-color: #d9534f;
+}
+
+#confirmar-apagar:hover {
+  background-color: #c9302c;
+}
+
+/* Modo escuro da janela */
+body.escuro #janela-apagar {
+  background-color: #1e1e1e;
+  color: #eeeeee;
+}
+
+body.escuro #janela-apagar h3 {
+  color: #8ab4ff;
+}
+
+body.escuro #confirmar-texto {
+  color: #bbbbbb;
+}
+
+body.escuro .icone-aviso {
+  background-color: #3a2222;
+}
+
+body.escuro #cancelar-apagar {
+  background-color: #333333;
+  color: #eeeeee;
+}
+/* Caixinha de treino extra */
+.opcao-extra {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.opcao-extra input {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+}
+
+/* Campos da tela de notas */
+.campos-detalhe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.campos-detalhe label {
+  font-weight: 700;
+}
+
+/* Atividade que não foi */
+#lista-dia li.pulada {
+  opacity: 0.55;
+  font-style: italic;
+}
+
+.bolinha.pulada {
+  box-sizing: border-box;
+  background-color: transparent;
+  border: 2px solid #888888;
+}
+
+body.escuro .opcao-extra {
+  color: #bbbbbb;
+}
+/* Campos da tela de notas mais bonitos */
+.campos-detalhe select,
+.campos-detalhe input[type="date"] {
+  padding: 10px 12px;
+  border: 1px solid #dde3ee;
+  border-radius: 10px;
+  background-color: #fafbfc;
+  color: #333;
+  font-family: inherit;
+  cursor: pointer;
+  accent-color: rgb(78, 99, 138);
+}
+
+body.escuro .campos-detalhe select,
+body.escuro .campos-detalhe input[type="date"] {
+  color-scheme: dark;
+}
+
+/* Botões de atalho */
+.atalhos-data {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.atalho {
+  padding: 6px 14px;
+  border-radius: 20px;
+  background-color: #e8eefc;
+  color: rgb(78, 99, 138);
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.atalho:hover {
+  background-color: rgb(78, 99, 138);
+  color: white;
+}
+
+body.escuro .atalho {
+  background-color: #2a3350;
+  color: #8ab4ff;
+}
+/* Botões novos */
+#botao-extra {
+  background-color: transparent;
+  color: rgb(78, 99, 138);
+  border: 1px solid rgb(78, 99, 138);
+}
+
+#botao-extra:hover {
+  background-color: rgb(78, 99, 138);
+  color: white;
+}
+
+#abrir-progresso {
+  display: block;
+  margin: 20px auto 0;
+  padding: 10px 24px;
+}
+
+/* Janelas de extra e de progresso */
+#janela-extra,
+#janela-progresso {
+  border: none;
+  border-radius: 20px;
+  padding: 24px;
+  width: min(440px, 92%);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  font-family: inherit;
+}
+
+#janela-extra::backdrop,
+#janela-progresso::backdrop {
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+#janela-extra[open],
+#janela-progresso[open] {
+  animation: aparecer 0.25s ease;
+}
+
+#janela-extra h2,
+#janela-progresso h2 {
+  margin: 0;
+  color: rgb(78, 99, 138);
+}
+
+#fechar-extra,
+#fechar-progresso {
+  background-color: transparent;
+  color: #777;
+  font-size: 1.2rem;
+  padding: 4px 10px;
+}
+
+/* Escolha do extra */
+#extra-data {
+  margin: 4px 0 16px;
+  color: #666;
+}
+
+#extra-titulo {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 14px;
+}
+
+.opcoes-extra {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.escolha-extra {
+  padding: 16px 10px;
+  font-weight: 700;
+  transition: transform 0.15s;
+}
+
+.escolha-extra:hover {
+  transform: translateY(-2px);
+}
+
+/* Progresso */
+.periodo {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.periodo button {
+  flex: 1;
+  background-color: #e8eefc;
+  color: rgb(78, 99, 138);
+}
+
+.periodo button.ativo {
+  background-color: rgb(78, 99, 138);
+  color: white;
+}
+
+.progresso-geral {
+  margin-bottom: 20px;
+  padding: 16px;
+  border-radius: 14px;
+  background-color: #f5f7fa;
+}
+
+#geral-texto {
+  margin: 0 0 10px;
+  font-weight: 700;
+  color: rgb(78, 99, 138);
+}
+
+.barra-grande {
+  height: 22px;
+  border-radius: 22px;
+}
+
+.preenchimento {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  transition: width 0.4s;
+}
+
+#geral-barra {
+  background-color: #2e9e5b;
+}
+
+.bloco-progresso {
+  margin-bottom: 14px;
+}
+
+.cabecalho-progresso {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+/* Modo escuro das janelas novas */
+body.escuro #janela-extra,
+body.escuro #janela-progresso {
+  background-color: #1e1e1e;
+  color: #eeeeee;
+}
+
+body.escuro #janela-extra h2,
+body.escuro #janela-progresso h2,
+body.escuro #geral-texto {
+  color: #8ab4ff;
+}
+
+body.escuro #extra-data {
+  color: #bbbbbb;
+}
+
+body.escuro .progresso-geral {
+  background-color: #2a2a2a;
+}
+
+body.escuro .periodo button {
+  background-color: #2a3350;
+  color: #8ab4ff;
+}
+
+body.escuro .periodo button.ativo {
+  background-color: rgb(78, 99, 138);
+  color: white;
+}
